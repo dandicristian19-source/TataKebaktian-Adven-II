@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebaktian Penghiburan</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --surface: #1b1f27;
+      --surface-2: #242934;
+      --border: #2f3644;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --badge-bg: #1e3a5f;
+      --badge-text: #60a5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select {
+      flex: 1;
+      min-width: 180px;
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background-color: #2d3341;
+    }
+
+    button.btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button.btn-success {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #06281e;
+    }
+
+    button.btn-danger {
+      background-color: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .content-box {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+
+    .content-box.left-align {
+      text-align: left;
+    }
+
+    .content-box.empty-note {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .image-wrapper {
+      margin-top: 14px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .image-wrapper img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .nav-buttons button {
+      padding: 13px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* All View */
+    .all-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .all-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .all-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .all-item-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .all-item-text {
+      color: #e2e8f0;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      font-size: 0.97rem;
+    }
+
+    /* Editor Form View */
+    .editor-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .editor-banner {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .image-edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .image-edit-preview {
+      max-height: 160px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      align-self: flex-start;
+    }
+
+    .image-edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="file"] {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .edit-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .edit-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .edit-card-num {
+      font-weight: 700;
+      color: var(--badge-text);
+      font-size: 0.95rem;
+    }
+
+    .edit-card-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .edit-card-btns button {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .sticky-save-bar {
+      position: sticky;
+      bottom: 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 15;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div>
+          <h1 id="headerTitle">Kebaktian Penghiburan</h1>
+          <div class="subtitle" id="headerSubtitle">Tata Kebaktian</div>
+        </div>
+        <button id="toggleEditBtn" class="btn-primary" type="button">✏️ Edit Isi</button>
+      </div>
+
+      <div class="controls-row" id="readerControls">
+        <select id="sectionSelect" aria-label="Pilih bagian kebaktian"></select>
+        <button id="toggleAllBtn" type="button">Lihat Semua</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tampilan Slide / Per Bagian -->
+    <section id="singleView" class="card">
+      <div class="card-meta">
+        <span id="stepIndicator">Bagian 1 dari 1</span>
+        <span class="badge" id="categoryBadge">Liturgi / Doa</span>
+      </div>
+      <h2 class="section-title" id="sectionTitle">Memuat...</h2>
+      <div class="content-box" id="sectionContent">Memuat tata kebaktian...</div>
+      <div class="image-wrapper hidden" id="sectionImageWrapper">
+        <img id="sectionImage" src="" alt="Lampiran notasi / lirik" />
+      </div>
+      <div class="nav-buttons">
+        <button id="prevBtn" type="button">← Sebelumnya</button>
+        <button id="nextBtn" class="btn-primary" type="button">Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- Tampilan Lihat Semua -->
+    <section id="allView" class="all-list hidden"></section>
+
+    <!-- Tampilan Mode Edit Formulir -->
+    <section id="editView" class="editor-panel hidden">
+      <div class="editor-banner">
+        <strong>Mode Edit Formulir:</strong> Ubah judul, teks, atau gambar notasi di bawah ini. Setelah selesai, klik <strong>Download tata-kebaktian.json</strong> lalu upload file tersebut ke repositori GitHub Anda.
+      </div>
+
+      <div class="edit-card">
+        <div class="field-group">
+          <label for="editMainTitle">Judul Utama Kebaktian</label>
+          <input type="text" id="editMainTitle" placeholder="Contoh: Kebaktian Penghiburan" />
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="editSubTitle">Subjudul / Keterangan</label>
+          <input type="text" id="editSubTitle" placeholder="Contoh: Tata Kebaktian" />
+        </div>
+      </div>
+
+      <div id="editItemsContainer" class="editor-panel"></div>
+
+      <button id="addItemBtn" type="button" style="width:100%; padding:13px;">+ Tambah Bagian Baru</button>
+
+      <div class="sticky-save-bar">
+        <button id="previewDraftBtn" type="button">👁️ Terapkan &amp; Lihat Preview</button>
+        <button id="downloadJsonBtn" class="btn-success" type="button">⬇️ Download tata-kebaktian.json</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const defaultData = {
+      judul_kebaktian: "Kebaktian Penghiburan",
+      subjudul: "Tata Kebaktian",
+      bagian: [
+        {
+          id: Date.now(),
+          title: "Saat Teduh",
+          type: "Liturgi / Doa",
+          text: "",
+          image: ""
+        }
+      ]
+    };
+
+    let liturgyData = JSON.parse(JSON.stringify(defaultData));
+    let currentIndex = 0;
+    let isAllView = false;
+    let isEditMode = false;
+
+    const headerTitle = document.getElementById("headerTitle");
+    const headerSubtitle = document.getElementById("headerSubtitle");
+    const readerControls = document.getElementById("readerControls");
+    const sectionSelect = document.getElementById("sectionSelect");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+
+    const singleView = document.getElementById("singleView");
+    const allView = document.getElementById("allView");
+    const editView = document.getElementById("editView");
+
+    const stepIndicator = document.getElementById("stepIndicator");
+    const categoryBadge = document.getElementById("categoryBadge");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionContent = document.getElementById("sectionContent");
+    const sectionImageWrapper = document.getElementById("sectionImageWrapper");
+    const sectionImage = document.getElementById("sectionImage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const editMainTitle = document.getElementById("editMainTitle");
+    const editSubTitle = document.getElementById("editSubTitle");
+    const editItemsContainer = document.getElementById("editItemsContainer");
+    const addItemBtn = document.getElementById("addItemBtn");
+    const previewDraftBtn = document.getElementById("previewDraftBtn");
+    const downloadJsonBtn = document.getElementById("downloadJsonBtn");
+
+    function normalizeType(rawType) {
+      if (!rawType) return "Liturgi / Doa";
+      if (rawType.trim().toLowerCase() === "litugi / doa") return "Liturgi / Doa";
+      return rawType;
+    }
+
+    function normalizeData(raw) {
+      let rawItems = [];
+      let mainTitle = "Kebaktian Penghiburan";
+      let subTitle = "Tata Kebaktian";
+
+      if (Array.isArray(raw)) {
+        rawItems = raw;
+      } else if (raw && typeof raw === "object") {
+        mainTitle = raw.judul_kebaktian || raw.judul || raw.title || "Kebaktian Penghiburan";
+        subTitle = raw.subjudul || raw.subtitle || raw.keterangan || "Tata Kebaktian";
+        rawItems = raw.bagian || raw.items || raw.liturgi || raw.urutan || raw.data || [];
+      }
+
+      const normalizedItems = Array.isArray(rawItems) && rawItems.length > 0
+        ? rawItems.map((item, idx) => ({
+            id: item.id || Date.now() + idx,
+            title: item.title || item.judul || item.nama || `Bagian ${idx + 1}`,
+            type: normalizeType(item.type || item.kategori || item.category || item.jenis),
+            text: item.text ?? item.teks ?? item.isi ?? item.content ?? "",
+            image: item.image || item.gambar || ""
+          }))
+        : defaultData.bagian;
+
+      return {
+        judul_kebaktian: mainTitle,
+        subjudul: subTitle,
+        bagian: normalizedItems
+      };
+    }
+
+    async function loadData() {
+      const candidateFiles = ["./tata-kebaktian.json", "./tata-kebaktian_2.json", "./data.json"];
+      let loaded = false;
+
+      for (const file of candidateFiles) {
+        try {
+          const response = await fetch(file + "?t=" + Date.now());
+          if (response.ok) {
+            const json = await response.json();
+            liturgyData = normalizeData(json);
+            loaded = true;
+            break;
+          }
+        } catch (err) {
+          // Lanjut ke kandidat file berikutnya
+        }
+      }
+
+      if (!loaded) {
+        liturgyData = normalizeData(defaultData);
+      }
+      renderReader();
+    }
+
+    function renderReader() {
+      headerTitle.textContent = liturgyData.judul_kebaktian;
+      headerSubtitle.textContent = liturgyData.subjudul;
+      document.title = liturgyData.judul_kebaktian;
+
+      const items = liturgyData.bagian;
+      if (currentIndex >= items.length) currentIndex = items.length - 1;
+      if (currentIndex < 0) currentIndex = 0;
+
+      sectionSelect.innerHTML = "";
+      items.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${item.title}`;
+        sectionSelect.appendChild(opt);
+      });
+      sectionSelect.value = currentIndex;
+
+      const current = items[currentIndex];
+      const hasText = Boolean(current.text && current.text.trim().length > 0);
+      const hasImage = Boolean(current.image && current.image.trim().length > 0);
+
+      stepIndicator.textContent = `Bagian ${currentIndex + 1} dari ${items.length}`;
+      categoryBadge.textContent = current.type || "Liturgi / Doa";
+      sectionTitle.textContent = current.title;
+
+      if (hasText) {
+        sectionContent.classList.remove("hidden", "empty-note");
+        sectionContent.textContent = current.text;
+        if (current.text.includes("\n") || current.text.length > 70) {
+          sectionContent.classList.add("left-align");
+        } else {
+          sectionContent.classList.remove("left-align");
+        }
+      } else if (!hasImage) {
+        sectionContent.classList.remove("hidden", "left-align");
+        sectionContent.classList.add("empty-note");
+        sectionContent.textContent = `(${current.title})`;
+      } else {
+        sectionContent.classList.add("hidden");
+      }
+
+      if (hasImage) {
+        sectionImage.src = current.image;
+        sectionImageWrapper.classList.remove("hidden");
+      } else {
+        sectionImage.src = "";
+        sectionImageWrapper.classList.add("hidden");
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === items.length - 1;
+
+      // Render Tampilan Semua
+      allView.innerHTML = "";
+      items.forEach((item, idx) => {
+        const itemHasText = Boolean(item.text && item.text.trim().length > 0);
+        const itemHasImage = Boolean(item.image && item.image.trim().length > 0);
+
+        const div = document.createElement("div");
+        div.className = "all-item";
+
+        let bodyHtml = "";
+        if (itemHasText) {
+          bodyHtml += `<div class="all-item-text">${escapeHtml(item.text)}</div>`;
+        }
+        if (itemHasImage) {
+          bodyHtml += `<div class="image-wrapper"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" /></div>`;
+        }
+
+        div.innerHTML = `
+          <div class="all-item-header">
+            <div class="all-item-title">${idx + 1}. ${escapeHtml(item.title)}</div>
+            <span class="badge">${escapeHtml(item.type || "Liturgi / Doa")}</span>
+          </div>
+          ${bodyHtml}
+        `;
+        allView.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderEditor() {
+      editMainTitle.value = liturgyData.judul_kebaktian;
+      editSubTitle.value = liturgyData.subjudul;
+      editItemsContainer.innerHTML = "";
+
+      liturgyData.bagian.forEach((item, idx) => {
+        const hasImg = Boolean(item.image && item.image.trim().length > 0);
+        const card = document.createElement("div");
+        card.className = "edit-card";
+        card.innerHTML = `
+          <div class="edit-card-top">
+            <span class="edit-card-num">Bagian ${idx + 1}</span>
+            <div class="edit-card-btns">
+              <button type="button" data-action="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" data-action="down" data-idx="${idx}" ${idx === liturgyData.bagian.length - 1 ? "disabled" : ""}>↓</button>
+              <button type="button" class="btn-danger" data-action="delete" data-idx="${idx}" ${liturgyData.bagian.length <= 1 ? "disabled" : ""}>Hapus</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Judul Bagian</label>
+            <input type="text" data-field="title" data-idx="${idx}" value="${escapeHtml(item.title)}" />
+          </div>
+          <div class="field-group">
+            <label>Kategori (misal: Liturgi / Doa, Lagu Pujian, Pembacaan Firman)</label>
+            <input type="text" data-field="type" data-idx="${idx}" value="${escapeHtml(item.type)}" />
+          </div>
+          <div class="field-group">
+            <label>Isi Teks / Bacaan (opsional jika sudah memakai gambar notasi)</label>
+            <textarea data-field="text" data-idx="${idx}">${escapeHtml(item.text)}</textarea>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Gambar Notasi / Lirik</label>
+            <div class="image-edit-box">
+              ${hasImg ? `<img class="image-edit-preview" src="${escapeHtml(item.image)}" alt="Preview" />` : ""}
+              <div class="image-edit-actions">
+                <input type="file" accept="image/*" data-upload-idx="${idx}" />
+                ${hasImg ? `<button type="button" class="btn-danger" data-action="remove-image" data-idx="${idx}" style="padding:6px 10px; font-size:0.8rem;">Hapus Gambar</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+        editItemsContainer.appendChild(card);
+      });
+    }
+
+    function syncEditorToState() {
+      liturgyData.judul_kebaktian = editMainTitle.value.trim() || "Kebaktian Penghiburan";
+      liturgyData.subjudul = editSubTitle.value.trim();
+
+      const inputs = editItemsContainer.querySelectorAll("[data-field]");
+      inputs.forEach((el) => {
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.field;
+        if (liturgyData.bagian[idx]) {
+          liturgyData.bagian[idx][field] = el.value;
+        }
+      });
+    }
+
+    function setMode(edit) {
+      isEditMode = edit;
+      if (isEditMode) {
+        renderEditor();
+        singleView.classList.add("hidden");
+        allView.classList.add("hidden");
+        readerControls.classList.add("hidden");
+        editView.classList.remove("hidden");
+        toggleEditBtn.textContent = "← Kembali ke Tampilan";
+        toggleEditBtn.classList.remove("btn-primary");
+      } else {
+        editView.classList.add("hidden");
+        readerControls.classList.remove("hidden");
+        toggleEditBtn.textContent = "✏️ Edit Isi";
+        toggleEditBtn.classList.add("btn-primary");
+        if (isAllView) {
+          singleView.classList.add("hidden");
+          allView.classList.remove("hidden");
+        } else {
+          allView.classList.add("hidden");
+          singleView.classList.remove("hidden");
+        }
+        renderReader();
+      }
+    }
+
+    sectionSelect.addEventListener("change", (e) => {
+      currentIndex = Number(e.target.value);
+      renderReader();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderReader();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < liturgyData.bagian.length - 1) {
+        currentIndex++;
+        renderReader();
+      }
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      isAllView = !isAllView;
+      toggleAllBtn.textContent = isAllView ? "Mode Slide" : "Lihat Semua";
+      if (isAllView) {
+        singleView.classList.add("hidden");
+        allView.classList.remove("hidden");
+      } else {
+        allView.classList.add("hidden");
+        singleView.classList.remove("hidden");
+      }
+    });
+
+    toggleEditBtn.addEventListener("click", () => {
+      if (isEditMode) {
+        syncEditorToState();
+        setMode(false);
+      } else {
+        setMode(true);
+      }
+    });
+
+    editItemsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      syncEditorToState();
+      const idx = Number(btn.dataset.idx);
+      const action = btn.dataset.action;
+
+      if (action === "up" && idx > 0) {
+        const temp = liturgyData.bagian[idx - 1];
+        liturgyData.bagian[idx - 1] = liturgyData.bagian[idx];
+        liturgyData.bagian[idx] = temp;
+      } else if (action === "down" && idx < liturgyData.bagian.length - 1) {
+        const temp = liturgyData.bagian[idx + 1];
+        liturgyData.bagian[idx + 1] = liturgyData.bagian[idx];
+        liturgyData.bagian[idx] = temp;
+      } else if (action === "delete" && liturgyData.bagian.length > 1) {
+        liturgyData.bagian.splice(idx, 1);
+      } else if (action === "remove-image") {
+        liturgyData.bagian[idx].image = "";
+      }
+      renderEditor();
+    });
+
+    editItemsContainer.addEventListener("change", (e) => {
+      const fileInput = e.target.closest("input[type='file'][data-upload-idx]");
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+      syncEditorToState();
+      const idx = Number(fileInput.dataset.uploadIdx);
+      const reader = new FileReader();
+      reader.onload = () => {
+        liturgyData.bagian[idx].image = reader.result;
+        renderEditor();
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    });
+
+    addItemBtn.addEventListener("click", () => {
+      syncEditorToState();
+      liturgyData.bagian.push({
+        id: Date.now(),
+        title: "Bagian Baru",
+        type: "Liturgi / Doa",
+        text: "",
+        image: ""
+      });
+      renderEditor();
+    });
+
+    previewDraftBtn.addEventListener("click", () => {
+      syncEditorToState();
+      setMode(false);
+    });
+
+    downloadJsonBtn.addEventListener("click", () => {
+      syncEditorToState();
+      // Simpan kembali sebagai array standar sesuai struktur tata-kebaktian.json Anda
+      const exportPayload = liturgyData.bagian.map((item, idx) => ({
+        id: item.id || Date.now() + idx,
+        title: item.title,
+        type: item.type,
+        text: item.text,
+        image: item.image || ""
+      }));
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], {
+        type: "application/json;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tata-kebaktian.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
